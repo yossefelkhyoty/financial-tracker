@@ -1,0 +1,99 @@
+<!-- index.html -->
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>محمد احمد </title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="globalNotification" class="alert hidden"></div>
+
+<header>  
+   <h1 ><span class="mohamed">محمد احمد</span></h1>
+<nav>
+  <button id="nav-home" onclick="loadPage('index.html')">الرئيسية</button>
+  <button id="nav-products" onclick="loadPage('products.html')">المنتجات</button>
+  <button id="nav-customers" onclick="loadPage('customers.html')">العملاء</button>
+  <button id="nav-alerts" onclick="loadPage('alerts.html')" style="position: relative;">
+    🔔 التنبيهات
+    <span id="notificationBadge" 
+          style="position: absolute; top: -5px; right: -5px; 
+                 background: red; color: white; 
+                 border-radius: 50%; padding: 2px 6px; 
+                 font-size: 12px; display: none;">
+    </span>
+  </button>
+</nav>
+</header>
+  
+
+  <!-- اختيار التاريخ وتحميل البيانات -->
+  <div class="header-controls">
+  <input type="date" id="datePicker" onchange="loadDataByDate()">
+  <div id="dayName"></div>
+</div>
+<div class="search-container-main">
+  <input type="text" id="searchProductMain" placeholder="🔍 بحث عن منتج (اسم أو سيريال)">
+  <div id="searchResultsMain" class="search-results-main"></div>
+</div>
+
+
+  <!-- حقول البحث -->
+  <div class="search-container">
+    <input type="text" id="searchItem" placeholder="بحث عن صنف">
+    <input type="text" id="searchNotes" placeholder="بحث في الملاحظات">
+    <button onclick="search()">بحث</button>
+    <button onclick="clearSearch()">مسح</button>
+  </div>
+
+  <!-- فلترة التاريخ -->
+  <div class="filter-date">
+    <input type="number" id="filterYear" placeholder="السنة" min="2025" max="2100">
+    <input type="number" id="filterMonth" placeholder="الشهر" min="1" max="12">
+    <input type="number" id="filterDay" placeholder="اليوم (اختياري)" min="1" max="31">
+  </div>
+
+  <!-- نتائج البحث -->
+  <div id="searchResults"></div>
+
+  <!-- جدول المعاملات -->
+  <table>
+    <thead>
+      <tr>
+        <th>الصنف</th>
+        <th>الحساب</th>
+        <th>السحب</th>
+        <th>الملاحظات</th>
+        <th>الإجراء</th>
+      </tr>
+    </thead>
+    <tbody id="transactionTable"></tbody>
+  </table>
+
+  <!-- أزرار التحكم -->
+  <div class="buttons-container">
+    <div class="right-button">
+      <button onclick="addRow()">إضافة صف</button>
+    </div>
+    <div class="left-buttons">
+      <button onclick="saveData()">حفظ البيانات</button>
+      <button onclick="deleteAllData()">حذف كل البيانات</button>
+    </div>
+  </div>
+
+  <!-- ملخص -->
+  <div id="summary">مجموع الحساب: 0 | مجموع السحب: 0 | صافي الدخل: 0</div>
+
+  <footer>تم الإنشاء بواسطة جوني كاش (يوسف الخيوطي)  </footer>
+
+
+  <div class="scroll-buttons">
+    <button id="scrollTopBtn">⬆️</button>
+    <button id="scrollBottomBtn">⬇️</button>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>

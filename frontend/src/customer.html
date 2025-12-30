@@ -1,0 +1,141 @@
+<!-- customer.html -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <title>صفحة العميل - محمد احمد</title>
+  <link rel="stylesheet" href="../assets/css/loky.css">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  
+  <div id="globalNotification" class="notification-box"></div>
+
+  <header>
+    <h1 id="customerName">العميل</h1>
+    <div id="customerSummary" style="margin: 10px 0; padding: 10px; background: #f5f5f5; border-radius: 5px;"></div>
+    <nav>
+      <button id="nav-home" onclick="loadPage('index.html')">الرئيسية</button>
+      <button id="nav-products" onclick="loadPage('products.html')">المنتجات</button>
+      <button id="nav-customers" onclick="loadPage('customers.html')">العملاء</button>
+      <button id="nav-alerts" onclick="loadPage('alerts.html')" style="position: relative;">
+    🔔 التنبيهات
+    <span id="notificationBadge" 
+          style="position: absolute; top: -5px; right: -5px; 
+                 background: red; color: white; 
+                 border-radius: 50%; padding: 2px 6px; 
+                 font-size: 12px; display: none;">
+    </span>
+  </button>
+    </nav>
+  </header>
+
+  <!-- Month/Year picker instead of date picker -->
+  <div class="date-controls">
+    <select id="monthPicker">
+      <option value="1">يناير</option>
+      <option value="2">فبراير</option>
+      <option value="3">مارس</option>
+      <option value="4">أبريل</option>
+      <option value="5">مايو</option>
+      <option value="6">يونيو</option>
+      <option value="7">يوليو</option>
+      <option value="8">أغسطس</option>
+      <option value="9">سبتمبر</option>
+      <option value="10">أكتوبر</option>
+      <option value="11">نوفمبر</option>
+      <option value="12">ديسمبر</option>
+    </select>
+    <input type="number" id="yearPicker" min="2024" max="8000" value="2025">
+    <button onclick="loadMonthData()">تحديث البيانات</button>
+  </div>
+
+
+  
+
+  <div class="search-container-main">
+    <input type="text" id="searchProductCustomer" placeholder="🔍 بحث عن منتج (اسم أو سيريال)">
+    <div id="searchResultsCustomer" class="search-results-main"></div>
+  </div>
+
+  <!-- جدول المعاملات -->
+  <table>
+    <thead>
+      <tr>
+        <th>التاريخ</th>
+        <th>الصنف</th>
+        <th>الكمية</th>
+        <th>السعر</th>
+        <th>الإجمالي</th>
+        <th>النوع</th>
+        <th>ملاحظات</th>
+        <th>الإجراء</th>
+      </tr>
+    </thead>
+    <tbody id="customerTransactionTable"></tbody>
+  </table>
+
+  <div class="buttons-container">
+    <div class="add-buttons">
+      <button onclick="addRow()" class="btn-add">➕ إضافة منتج</button>
+      <button onclick="addReturnRow()" class="btn-return">↩️ إضافة مرتجع</button>
+    </div>
+  </div>
+
+  <div id="summary">
+  إجمالي المبيعات: <span id="totalSales">0</span> | 
+  إجمالي المرتجعات: <span id="totalReturns">0</span> | 
+  إجمالي المدفوع: <span id="totalPayments">0</span> | 
+  الصافي: <span id="netAmount">0</span>
+</div>
+
+  <!-- Payment Section -->
+  <div class="payment-section">
+    <h3>إضافة دفعة</h3>
+    <div class="payment-controls">
+      <input type="number" id="paymentAmount" placeholder="المبلغ المدفوع" step="0.01">
+      <input type="text" id="paymentTime" placeholder="الوقت (مثال: 02:30 PM)" maxlength="8">
+      <select id="paymentMethod">
+        <option value="cash">نقدي (يدوي)</option>
+        <option value="wallet">محفظة إلكترونية</option>
+      </select>
+      <input type="text" id="paymentNotes" placeholder="ملاحظات الدفع">
+      <button onclick="addPayment()" class="btn-payment">💰 إضافة دفع</button>
+    </div>
+    
+
+  <!-- تاريخ المدفوعات -->
+  <div class="card" style="margin-top: 20px;">
+    <h2>تاريخ المدفوعات</h2>
+    <div id="currentMonthTitle" style="text-align: center; margin: 10px 0; font-size: 1.2rem; font-weight: bold;">
+  مدفوعات شهر <span id="currentMonthName"></span>
+</div>
+    <div class="payment-history">
+      <table id="paymentHistoryTable">
+        <thead>
+          <tr>
+            <th>التاريخ</th>
+            <th>الوقت</th>
+            <th>المبلغ</th>
+            <th>طريقة الدفع</th>
+            <th>ملاحظات</th>
+            <th>الإجراء</th>
+          </tr>
+        </thead>
+        <tbody id="paymentHistoryBody">
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+   <div class="scroll-buttons">
+    <button id="scrollTopBtn">⬆️</button>
+    <button id="scrollBottomBtn">⬇️</button>
+  </div>
+
+  <script src="customer.js"></script>
+</body>
+
+</html>

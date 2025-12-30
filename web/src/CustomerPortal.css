@@ -1,0 +1,631 @@
+/* src/CustomerPortal.css */
+.customer-portal {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Tajawal', sans-serif;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.portal-header {
+  background: linear-gradient(135deg, #1F5F9A 0%, #0d3b66 100%);
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.portal-header h1 {
+  margin: 0 0 15px 0;
+  font-size: 2rem;
+}
+
+.customer-info {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.customer-info p {
+  margin: 5px 0;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 8px 15px;
+  border-radius: 5px;
+}
+
+.filters-section {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.filters select, .filters button {
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+
+.filters button {
+  background-color: #1F5F9A;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.filters button:hover {
+  background-color: #0d3b66;
+}
+
+/* بطاقة الرصيد الحالي */
+.current-balance-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  border-left: 5px solid #1F5F9A;
+}
+
+.current-balance-card h3 {
+  margin: 0 0 10px 0;
+  color: #333;
+  font-size: 1.3rem;
+}
+
+.current-balance-card .balance-amount {
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin: 10px 0;
+  color: #1F5F9A;
+}
+
+.current-balance-card small {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* تصميم الكروت الأفقية */
+.horizontal-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.horizontal-card {
+  background: white;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 80px;
+}
+
+.horizontal-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* ألوان مختلفة لكل نوع */
+.horizontal-card.transaction.sale {
+  background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
+  border-left: 4px solid #4caf50;
+}
+
+.horizontal-card.transaction.return {
+  background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+  border-left: 4px solid #ff9800;
+}
+
+.horizontal-card.payment {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  border-left: 4px solid #2196f3;
+}
+
+.horizontal-card.total-card {
+  background: linear-gradient(135deg, #1F5F9A 0%, #0d3b66 100%);
+  color: white;
+  border-left: 4px solid #1F5F9A;
+  cursor: default;
+  margin-top: 10px;
+}
+
+.card-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.date-type {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.date-type .date {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #555;
+}
+
+.horizontal-card.total-card .date {
+  color: white;
+  font-size: 1rem;
+}
+
+.type-badge {
+  padding: 4px 12px;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: white;
+}
+
+.horizontal-card.transaction.sale .type-badge {
+  background-color: #4caf50;
+}
+
+.horizontal-card.transaction.return .type-badge {
+  background-color: #ff9800;
+}
+
+.horizontal-card.payment .type-badge {
+  background-color: #2196f3;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.product-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.3;
+}
+
+.horizontal-card.total-card .product-name {
+  color: white;
+}
+
+.quantity-price {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.payment-method {
+  font-size: 0.95rem;
+  color: #333;
+  font-weight: 500;
+}
+
+.horizontal-card.total-card .payment-method {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.card-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 120px;
+}
+
+.amount-section .amount {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.horizontal-card.transaction.sale .amount {
+  color: #2e7d32;
+}
+
+.horizontal-card.transaction.return .amount {
+  color: #ef6c00;
+}
+
+.horizontal-card.payment .amount {
+  color: #1565c0;
+}
+
+.horizontal-card.total-card .amount {
+  color: white;
+  font-size: 1.4rem;
+}
+
+.balance-section .balance {
+  font-size: 0.9rem;
+  color: #666;
+  font-weight: 600;
+}
+
+.horizontal-card.total-card .balance {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.summary-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.85rem;
+}
+
+.summary-details span {
+  padding: 1px 0;
+}
+
+.transactions-section {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.transactions-section h2 {
+  margin-top: 0;
+  color: #1F5F9A;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 10px;
+  font-size: 1.4rem;
+}
+
+.no-data {
+  text-align: center;
+  color: #666;
+  font-style: italic;
+  padding: 40px 20px;
+}
+
+.portal-footer {
+  text-align: center;
+  margin-top: 30px;
+  color: #666;
+  padding: 20px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 50vh;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #1F5F9A;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error {
+  text-align: center;
+  padding: 40px;
+  color: #c62828;
+}
+
+/* زر التنقل العائم */
+.scroll-button {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #1F5F9A;
+  color: white;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  transition: background-color 0.3s;
+}
+
+.scroll-button:hover {
+  background-color: #0d3b66;
+}
+
+/* أزرار التصفية */
+.filter-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.filter-buttons button {
+  background-color: #f0f0f0;
+  color: #333;
+  border: 1px solid #ddd;
+  padding: 8px 15px;
+}
+
+.filter-buttons button.active {
+  background-color: #1F5F9A;
+  color: white;
+  border-color: #1F5F9A;
+}
+
+/* المودال */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  padding: 20px;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  animation: modalAppear 0.3s ease-out;
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #eee;
+  background: #f9f9f9;
+  border-radius: 10px 10px 0 0;
+}
+
+.modal-header h3 {
+  margin: 0;
+  color: #1F5F9A;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #666;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+
+.close-button:hover {
+  background-color: #eee;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.detail-row.total {
+  border-top: 2px solid #1F5F9A;
+  border-bottom: none;
+  font-weight: bold;
+  margin-top: 10px;
+  padding-top: 15px;
+}
+
+.detail-row .label {
+  font-weight: bold;
+  color: #333;
+}
+
+.detail-row .value {
+  color: #666;
+}
+
+.detail-row.total .value {
+  color: #1F5F9A;
+  font-size: 1.1rem;
+}
+
+.modal-footer {
+  padding: 20px;
+  border-top: 1px solid #eee;
+  text-align: left;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s;
+}
+
+.btn-primary {
+  background-color: #1F5F9A;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #0d3b66;
+}
+
+/* تحسينات للاستجابة على الهواتف */
+@media (max-width: 768px) {
+  .customer-info {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .filters {
+    flex-direction: column;
+  }
+  
+  .filter-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .scroll-button {
+    bottom: 10px;
+    left: 10px;
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+  
+  
+  .current-balance-card  {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .customer-portal {
+    padding: 10px;
+  }
+  
+  .filters {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .filters select, .filters button {
+    width: 100%;
+  }
+  
+  .filter-buttons {
+    width: 100%;
+  }
+  
+  .filter-buttons button {
+    flex: 1;
+  }
+  
+  .current-balance-card {
+    padding: 15px;
+  }
+  
+  .current-balance-card .balance-amount {
+    font-size: 1.6rem;
+  }
+  
+  .horizontal-card {
+    padding: 10px;
+  }
+  
+  
+  .card-right {
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  .amount-section .amount {
+    font-size: 1.2rem;
+  }
+  
+  .detail-row {
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 360px) {
+  .horizontal-card {
+    padding: 8px;
+  }
+  
+  .product-name {
+    font-size: 0.9rem;
+  }
+  
+  .amount-section .amount {
+    font-size: 1.1rem;
+  }
+  
+  .balance-section .balance {
+    font-size: 0.8rem;
+  }
+}
+
+.total-card .summary-details {
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.total-divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  margin: 6px 0;
+}
+
+.final-row {
+  display: flex;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+}
+
+.final-row .label {
+  opacity: 0.9;
+}
+
+.final-row .value {
+  font-size: 1.2rem;
+}

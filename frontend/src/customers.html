@@ -1,0 +1,74 @@
+<!-- customers.html -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>إدارة العملاء - محمد احمد</title>
+  <link rel="stylesheet" href="../assets/css/loky.css">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="globalNotification" class="notification-box"></div>
+  <header>
+   <h1 ><span class="mohamed">العملاء </span></h1>
+    <nav>
+  <button id="nav-home" onclick="loadPage('index.html')">الرئيسية</button>
+  <button id="nav-products" onclick="loadPage('products.html')">المنتجات</button>
+  <button id="nav-customers" onclick="loadPage('customers.html')">العملاء</button>
+  <button id="nav-alerts" onclick="loadPage('alerts.html')" style="position: relative;">
+    🔔 التنبيهات
+    <span id="notificationBadge" 
+          style="position: absolute; top: -5px; right: -5px; 
+                 background: red; color: white; 
+                 border-radius: 50%; padding: 2px 6px; 
+                 font-size: 12px; display: none;">
+    </span>
+  </button>
+</nav>
+
+  </header>
+
+  <div class="container">
+    <!-- إضافة عميل جديد -->
+    <div class="card">
+      <h2>إضافة عميل جديد</h2>
+      <form id="customerForm">
+        <input type="text" id="customerName" placeholder="اسم العميل" required>
+        <input type="text" id="customerPhone" placeholder="رقم الهاتف">
+        <input type="text" id="customerNotes" placeholder="ملاحظات">
+        <button type="submit">إضافة</button>
+      </form>
+    </div>
+
+    <!-- البحث عن العملاء -->
+    <div class="card">
+      <h2>بحث عن عميل</h2>
+      <div class="search-controls">
+        <input type="text" id="searchCustomers" placeholder="بحث بالاسم" oninput="searchCustomers()">
+        <input type="number" id="searchCustomerId" placeholder="بحث برقم العميل" oninput="searchCustomersById()">
+        <input type="text" id="searchCustomerPhone" placeholder="بحث برقم الهاتف" oninput="searchCustomersByPhone()">
+        <button onclick="clearSearch()">مسح البحث</button>
+      </div>
+      <div id="customersList"></div>
+    </div>
+  </div>
+
+  <!-- نافذة تعديل العميل -->
+<div id="editCustomerModal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <h2>تعديل بيانات العميل</h2>
+    <input type="hidden" id="editCustomerId">
+    <input type="text" id="editCustomerName" placeholder="اسم العميل">
+    <input type="text" id="editCustomerPhone" placeholder="رقم الهاتف">
+    <input type="text" id="editCustomerNotes" placeholder="ملاحظات">
+    <div class="modal-actions">
+      <button onclick="saveCustomerEdit()">💾 حفظ</button>
+      <button onclick="closeEditModal()">❌ إلغاء</button>
+    </div>
+  </div>
+</div>
+
+
+  <script src="customers.js"></script>
+</body>
+</html>
